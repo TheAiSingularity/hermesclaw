@@ -9,7 +9,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-*Changes staged for the next release go here.*
+### Added
+
+- **`floo-deploy` skill.** New pre-built skill that builds a web app and deploys it to production on Floo through the remote Floo MCP server (`https://api.getfloo.com/mcp`, `FLOO_KEY`), with managed Postgres, auth, scheduled jobs, and storage. Indexed in `skills/README.md`; install with `./skills/install.sh floo-deploy`.
 
 ---
 

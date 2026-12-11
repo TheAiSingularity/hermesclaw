@@ -22,6 +22,7 @@ Skills in this library are starting points — Hermes will refine them based on 
 | [anomaly-detection](#anomaly-detection) | Daily DB anomaly reports to Slack/Telegram | mcp:postgres, cron |
 | [slack-support](#slack-support) | Slack support bot with knowledge base | file, slack gateway |
 | [market-alerts](#market-alerts) | Price threshold alerts to Telegram | web_extract, cron, telegram |
+| [floo-deploy](#floo-deploy) | Build and deploy a production web app on Floo | mcp:floo, file, terminal |
 
 ---
 
@@ -157,6 +158,21 @@ You can also let Hermes auto-invoke skills — when it recognizes a task that ma
 3. Schedule: `hermes chat -q "Monitor my watchlist every 15 minutes and alert me via Telegram"`
 
 **Guide**: [docs/use-cases/07-trader/](../docs/use-cases/07-trader/)
+
+---
+
+### floo-deploy
+
+**What it does**: Builds a web app locally and deploys it to production on Floo through the remote Floo MCP server, with managed Postgres, sign-in, scheduled jobs, and file storage as needed. Remembers deployed apps in MEMORY.md so updates and log checks resolve to the right app.
+
+**Requires**: Floo MCP server configured in hermes.yaml and a `FLOO_KEY` API key (see the skill for the config snippet).
+
+**Setup**:
+1. Configure Floo MCP in `configs/hermes.yaml` (`https://api.getfloo.com/mcp`)
+2. Install: `./skills/install.sh floo-deploy`
+3. Invoke: `hermes chat -q "build a habit tracker and deploy it with floo-deploy"`
+
+**Guide**: [Floo MCP docs](https://getfloo.com/docs/guides/mcp)
 
 ---
 
